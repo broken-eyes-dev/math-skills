@@ -39,7 +39,7 @@ func readNumbers(path string) ([]int, error) {
 	if text == "" {
 		return nil, fmt.Errorf("empty file")
 	}
-	
+
 	lines := strings.Split(text, "\n")
 
 	var numbers []int
@@ -67,7 +67,7 @@ func average(numbers []int) float64 {
 }
 
 func median(numbers []int) float64 {
-	sorted := make([]int, len(numbers)) 
+	sorted := make([]int, len(numbers))
 	copy(sorted, numbers) // no queremos modificar el slice original
 
 	sort.Ints(sorted)
@@ -91,7 +91,7 @@ func variance(numbers []int) float64 {
 		sum += diff * diff
 		// Square the distance so negative and positive values don't cancel out. (keep all distances positive)
 	}
-	return  sum / float64(len(numbers))
+	return sum / float64(len(numbers))
 }
 
 func standardDeviation(numbers []int) float64 {
